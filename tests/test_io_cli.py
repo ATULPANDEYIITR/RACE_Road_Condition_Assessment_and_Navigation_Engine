@@ -1,9 +1,9 @@
 import contextlib
 import io
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from race.cli import main
 from race.io import load_segments
@@ -17,11 +17,11 @@ R2,B,C,2,2,1,1,1,50,false
 
 class CsvLoadingTests(unittest.TestCase):
     def _write_csv(self, content):
-        temporary = tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", delete=False)
-        with temporary:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", delete=False) as temporary:
             temporary.write(content)
-        self.addCleanup(Path(temporary.name).unlink, missing_ok=True)
-        return temporary.name
+            path = temporary.name
+        self.addCleanup(Path(path).unlink, missing_ok=True)
+        return path
 
     def test_loads_valid_csv(self):
         segments = load_segments(self._write_csv(SAMPLE))
@@ -49,11 +49,11 @@ class CsvLoadingTests(unittest.TestCase):
 
 class CliTests(unittest.TestCase):
     def _write_csv(self):
-        temporary = tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", delete=False)
-        with temporary:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", delete=False) as temporary:
             temporary.write(SAMPLE)
-        self.addCleanup(Path(temporary.name).unlink, missing_ok=True)
-        return temporary.name
+            path = temporary.name
+        self.addCleanup(Path(path).unlink, missing_ok=True)
+        return path
 
     def test_assess_json_output(self):
         output = io.StringIO()
