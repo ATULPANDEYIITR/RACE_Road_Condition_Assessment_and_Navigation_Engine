@@ -20,13 +20,16 @@
 - Added synthetic example data, 28 Python tests, CTest smoke and invalid-input coverage, and GitHub Actions CI with Ruff linting.
 - Added README, PLAN, CHANGELOG, `.env.example`, and expanded `.gitignore`.
 - Corrected all Ruff findings surfaced by the first CI run in a separate conventional fix commit.
+- Updated CI to use verified immutable action commits compatible with Node 24.
+- Added a Python 3.10–3.14 test matrix to validate the package's declared `requires-python >=3.10` support range.
 
 ## Published commits
 
 1. `1f091e3c6bb047611e44356bf73d4a41072a2375` — `feat: implement road condition assessment and routing engine`
 2. `35ca6118a4b395fb90f49157845ad1bb1dd978b1` — `fix: satisfy Python lint checks`
+3. `971302e985433d2f5612da51ffad5fe07d65e5ea` — `docs: record implementation and CI verification`
 
-Both updates were fast-forward updates to `main`; the second update used the first commit SHA as its expected head.
+All updates were fast-forward updates to `main`, each with an expected-head check.
 
 ## Verification
 
@@ -44,14 +47,10 @@ Both updates were fast-forward updates to `main`; the second update used the fir
 ### GitHub Actions
 
 - Initial run `51083274376`: C++ job passed; Python job exposed five Ruff lint findings. The findings were fixed; the failed run is retained as an honest record.
-- Follow-up run `51084425539`: **passed**.
-  - Python package installation: passed.
-  - Ruff lint: passed.
-  - Python unit and CLI tests: passed.
-  - CLI help: passed.
-  - C++17 CMake configure and build: passed.
-  - CTest: passed (2 tests).
-- The Actions runner performed a fresh checkout of the pushed commit, so the repository was verified from a clean CI checkout even though a separate local clone was blocked.
+- Follow-up run `51084425539`: passed.
+- Documentation run `51084625587`: passed.
+- The Actions runner performed fresh checkouts, package installation, Python lint/tests, CLI help, C++17 configure/build and both CTest checks.
+- A five-version Python matrix and immutable Node 24-compatible action pins have now been added. Their workflow run is pending verification after publication.
 
 ## Blockers and limitations
 
@@ -62,6 +61,6 @@ Both updates were fast-forward updates to `main`; the second update used the fir
 
 ## Next steps
 
-- No outstanding code or CI work remains for the current offline CLI scope.
+- Verify the new five-version compatibility matrix.
 - Before operational use, validate data provenance and calibrate scoring weights/thresholds against representative local road inspection records.
 - Create a backup tag or GitHub release only when tag/ref creation is available through an authorized Git operation.
