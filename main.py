@@ -1,10 +1,7 @@
-"""
-RACE_Road_Condition_Assessment_and_Navigation_Engine
-"""
+"""Compatibility entry point for running RACE from a source checkout."""
 
-def main():
-    print("Project initialized successfully.")
+from race.cli import main
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

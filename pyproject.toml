@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "race-road-engine"
+version = "1.0.0"
+description = "Road condition assessment and condition-aware route planning engine"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "RACE project contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+race = "race.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["race*"]
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
