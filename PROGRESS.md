@@ -21,13 +21,14 @@
 - Added README, PLAN, CHANGELOG, `.env.example`, and expanded `.gitignore`.
 - Corrected all Ruff findings surfaced by the first CI run in a separate conventional fix commit.
 - Updated CI to use verified immutable action commits compatible with Node 24.
-- Added a Python 3.10–3.14 test matrix to validate the package's declared `requires-python >=3.10` support range.
+- Added and verified a Python 3.10–3.14 test matrix to validate the package's declared `requires-python >=3.10` support range.
 
 ## Published commits
 
 1. `1f091e3c6bb047611e44356bf73d4a41072a2375` — `feat: implement road condition assessment and routing engine`
 2. `35ca6118a4b395fb90f49157845ad1bb1dd978b1` — `fix: satisfy Python lint checks`
 3. `971302e985433d2f5612da51ffad5fe07d65e5ea` — `docs: record implementation and CI verification`
+4. `1577824589126a618a4bb88cf28eeeab9d2029aa` — `ci: test supported Python versions with pinned actions`
 
 All updates were fast-forward updates to `main`, each with an expected-head check.
 
@@ -47,20 +48,26 @@ All updates were fast-forward updates to `main`, each with an expected-head chec
 ### GitHub Actions
 
 - Initial run `51083274376`: C++ job passed; Python job exposed five Ruff lint findings. The findings were fixed; the failed run is retained as an honest record.
-- Follow-up run `51084425539`: passed.
-- Documentation run `51084625587`: passed.
-- The Actions runner performed fresh checkouts, package installation, Python lint/tests, CLI help, C++17 configure/build and both CTest checks.
-- A five-version Python matrix and immutable Node 24-compatible action pins have now been added. Their workflow run is pending verification after publication.
+- Follow-up run `51084425539`: all original single-version CI jobs passed.
+- Documentation run `51084625587`: all original single-version CI jobs passed.
+- Expanded run `51087848708`: **all six jobs passed**.
+  - Python 3.10: package install, Ruff, 28 tests, CLI help passed.
+  - Python 3.11: package install, Ruff, 28 tests, CLI help passed.
+  - Python 3.12: package install, Ruff, 28 tests, CLI help passed.
+  - Python 3.13: package install, Ruff, 28 tests, CLI help passed.
+  - Python 3.14: package install, Ruff, 28 tests, CLI help passed.
+  - C++17: CMake configure/build and 2 CTest checks passed.
+- The workflow uses verified immutable action commits for actions/checkout v7.0.1 and actions/setup-python v7.1.0. The Actions jobs performed fresh GitHub checkouts of the pushed commits.
 
 ## Blockers and limitations
 
 - The requested `backup-before-agent` tag could not be created because the connected GitHub actions do not expose create-tag or create-ref-for-tag operations. The backup branch at the initial commit is present.
 - RACE is an offline CLI/package. No hosted service or live URL exists or is required by the repository's current purpose.
 - The condition model is heuristic and sample data is synthetic. Calibrate with local inspection data before operational, maintenance, or safety-critical use.
-- A separate local fresh clone was blocked by DNS resolution in this execution environment; GitHub Actions confirmed fresh checkout and full test/build workflow.
+- A separate local fresh clone was blocked by DNS resolution in this execution environment; GitHub Actions confirmed fresh checkouts and full test/build workflows.
 
 ## Next steps
 
-- Verify the new five-version compatibility matrix.
+- No outstanding code, documentation, or CI work remains for the current offline CLI scope.
 - Before operational use, validate data provenance and calibrate scoring weights/thresholds against representative local road inspection records.
 - Create a backup tag or GitHub release only when tag/ref creation is available through an authorized Git operation.

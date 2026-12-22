@@ -26,7 +26,7 @@
 3. **Operator interface:** implement the CLI and sample data. Complete.
 4. **Quality:** add Python and C++ tests, build configuration, and CI. Complete, including a five-version Python compatibility matrix.
 5. **Operations:** document assumptions, data limits, installation, execution, and troubleshooting. Complete.
-6. **Release verification:** publish and verify CI. Complete. Tag/release creation remains unavailable through the connected GitHub operations.
+6. **Release verification:** publish and verify CI. Complete, including the expanded compatibility matrix. Tag/release creation remains unavailable through the connected GitHub operations.
 
 ## Decisions
 
