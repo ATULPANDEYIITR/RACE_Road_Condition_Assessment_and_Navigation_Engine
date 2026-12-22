@@ -13,18 +13,18 @@
 - [x] Add a C++17 build and CTest smoke test.
 - [x] Add GitHub Actions checks for Python tests and the C++ build.
 - [x] Complete README, changelog, progress log, environment example, and ignore rules.
-- [ ] Publish changes to the default branch and verify the resulting commit and CI run.
-- [ ] Perform a fresh checkout/install/test using the public GitHub repository; the current execution environment cannot resolve github.com for Git transport.
-- [ ] Create the requested `backup-before-agent` tag; the connected GitHub action set does not expose tag-object/ref creation. A `backup-before-agent` backup branch has been created at the initial commit instead.
+- [x] Publish changes to the default branch and verify the resulting commit and CI run. Final implementation/fix commit: `35ca6118a4b395fb90f49157845ad1bb1dd978b1`; CI run 51084425539 passed.
+- [x] Verify a fresh CI checkout, package installation, Python lint/tests, C++ build, and CTest. A separate local clone could not be performed because local Git transport could not resolve github.com; the GitHub Actions runner successfully performed a clean checkout of the pushed commit.
+- [ ] Create the requested `backup-before-agent` tag. The connected GitHub action set does not expose tag-object/ref creation. A `backup-before-agent` backup branch was created at the initial commit instead.
 
 ## Prioritised milestones
 
-1. **Foundation:** define data validation, scoring, and CSV contracts.
-2. **Core engine:** build graph traversal and condition-aware shortest path selection.
-3. **Operator interface:** implement the CLI and sample data.
-4. **Quality:** add Python and C++ tests, build configuration, and CI.
-5. **Operations:** document assumptions, data limits, installation, execution, and troubleshooting.
-6. **Release verification:** publish, inspect CI, and tag only when the available Git operations permit it.
+1. **Foundation:** define data validation, scoring, and CSV contracts. Complete.
+2. **Core engine:** build graph traversal and condition-aware shortest path selection. Complete.
+3. **Operator interface:** implement the CLI and sample data. Complete.
+4. **Quality:** add Python and C++ tests, build configuration, and CI. Complete; latest CI run passed.
+5. **Operations:** document assumptions, data limits, installation, execution, and troubleshooting. Complete.
+6. **Release verification:** publish and verify CI. Complete. Tag/release creation remains unavailable through the connected GitHub operations.
 
 ## Decisions
 
@@ -32,4 +32,4 @@
 - The existing C++17 target is retained as a small independent scoring utility with a matching formula, rather than duplicating the full graph engine.
 - No web API, map provider, database, traffic feed, or cloud service is added because the initial repository has no such integration and the project can deliver its core purpose offline.
 - The condition model is an explicit heuristic. It is not represented as a validated pavement standard and must be calibrated using local inspection data before operational use.
-- Direct GitHub API commits will be used because local Git transport cannot resolve github.com in this execution environment. No force push or branch-protection bypass will be attempted.
+- Direct GitHub API commits were used because local Git transport could not resolve github.com in this execution environment. All branch updates were fast-forward updates with expected-head checks. No force push or branch-protection bypass was attempted.
